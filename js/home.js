@@ -52,19 +52,23 @@
     const s = SLIDES[i], c = catById[s.cat];
     hero.style.setProperty("--timer-c", s.timer);
     hero.style.setProperty("--btn-c", s.btn);
+    hero.style.setProperty("--ring-c", s.ring);
     panels.forEach((p, k) => p.classList.toggle("is-active", k === i));
     const p = panels[i];
     p.classList.remove("is-sweeping"); void p.offsetWidth; p.classList.add("is-sweeping");
     heroText.classList.toggle("is-switching", !first);
     setTimeout(() => {
       $("#heroLabel").textContent = `${pad(i + 1)} / ${pad(N)} — ${c.name.toUpperCase()}`;
-      $("#heroTitle").innerHTML = `${s.l1}<br />${s.l2}`;
+      // Each headline line rises out of the shadow below; the description simply fades in
+      $("#heroTitle").innerHTML = [s.l1, s.l2].map((l, k) => `<span class="rise" style="--d:${k * 0.12}s"><span>${l}</span></span>`).join("");
+      restartAnim($("#heroDesc"));
       $("#heroDesc").textContent = s.desc;
       $("#heroBtnLabel").textContent = `Shop ${c.name}`;
       $("#heroBtn").dataset.cat = c.id;
       heroText.classList.remove("is-switching");
     }, first ? 0 : 300);
   }
+  function restartAnim(el) { el.classList.remove("appear"); void el.offsetWidth; el.classList.add("appear"); }
   function schedule() { clearTimeout(autoTimer); autoTimer = setTimeout(() => { step += 1; setSlide(); schedule(); }, CONFIG.autoplayMs); }
   function goTo(i) {
     let diff = mod(i - step);
@@ -86,8 +90,8 @@
       const key = Math.round(d * 200);
       if (key === last[i]) return;
       last[i] = key;
-      el.style.filter = `blur(${(d * 7).toFixed(2)}px) brightness(${(1 - d * 0.6).toFixed(2)})`;
-      el.style.opacity = (1 - d * 0.45).toFixed(2);
+      el.style.filter = `blur(${(d * 1.2).toFixed(2)}px) brightness(${(1 - d * 0.4).toFixed(2)})`;
+      el.style.opacity = "1";
       el.style.zIndex = String(100 - key);
     });
     requestAnimationFrame(frame);
@@ -177,16 +181,39 @@
   }
 
   /* ===================== Brand statement: words darken while reading ===================== */
+  // The section is pinned (sticky) while the visitor scrolls through it; scroll progress
+  // across the section darkens the words one by one. Line breaks follow the reference.
+  const STATEMENT_LINES = [
+    "We carry fewer devices than",
+    "a marketplace — on",
+    "purpose. Everyone is",
+    "sourced from the brand,",
+    "checked against its serial,",
+    "and shipped sealed with the",
+    "full warranty. Less scrolling.",
+    "More certainty.",
+  ];
   const statement = $("#statement");
-  statement.innerHTML = statement.textContent.split(/(\s+)/).map((w) => (/\s+/.test(w) ? w : `<span class="w">${w}</span>`)).join("");
+  const statementSection = $("#statementSection");
+  statement.innerHTML = STATEMENT_LINES
+    .map((line) => `<span class="statement__line">${line.split(" ").map((w) => `<span class="w">${w}</span>`).join(" ")}</span>`)
+    .join("");
+  statement.setAttribute("aria-hidden", "false");
   const words = $$(".w", statement);
+  // Words darken while the paragraph moves through the viewport (normal scrolling, no pin)
   onScroll(() => {
     const vh = window.innerHeight;
     const r = statement.getBoundingClientRect();
-    const p = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.35));
+    const p = clamp((vh * 0.9 - r.top) / (r.height + vh * 0.3));
     const lit = Math.round(p * words.length);
     words.forEach((w, i) => w.classList.toggle("on", i < lit));
   });
+
+  /* ===================== Reveal: content rises from below as it enters ===================== */
+  const revealIO = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); revealIO.unobserve(en.target); } });
+  }, { threshold: 0.15 });
+  $$(".reveal").forEach((el) => revealIO.observe(el));
 
   /* ===================== Departments ===================== */
   $("#deptGrid").innerHTML = CATEGORIES.map((c) => {
@@ -198,6 +225,11 @@
       <span class="dept__arrow" aria-hidden="true">→</span>
     </button>`;
   }).join("");
+  $$("#deptGrid .dept").forEach((d, i) => {
+    d.classList.add("reveal");
+    d.style.setProperty("--rd", `${i * 0.08}s`);
+    revealIO.observe(d);
+  });
 
   /* ===================== The Edit ===================== */
   const tabs = $$("#editTabs button");
