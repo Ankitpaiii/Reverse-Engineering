@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA</title>
+  <meta name="description" content="NEXORA — sealed, genuine flagship devices with full manufacturer warranty." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Caveat:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Page-wide reading progress -->
+  <div class="page-progress" aria-hidden="true"><span id="pageProgress"></span></div>
+
+  <!-- ============ 1. Header ============ -->
+  <header class="site-header" id="top">
+    <div class="announcement" id="announcement">
+      <span class="announcement__dot" aria-hidden="true"></span>
+      <p>Welcome to NEXORA - UI Reverse Engineering Challenge. Good luck!</p>
+      <button class="announcement__close" id="announcementClose" aria-label="Close announcement">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <nav class="nav" aria-label="Main">
+      <a href="#top" class="brand" aria-label="nexora home">
+        <span class="brand__icon">N</span>
+        <span class="brand__word">nexora</span>
+      </a>
+
+      <ul class="nav__links">
+        <li class="nav__item nav__item--shop">
+          <button class="nav__link nav__shop-btn" id="shopBtn" aria-expanded="false" aria-controls="shopMenu">
+            Shop
+            <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+
+          <div class="mega" id="shopMenu">
+            <div class="mega__list">
+              <h4 class="mega__heading">Categories</h4>
+              <ul id="catList"></ul>
+            </div>
+            <div class="mega__preview">
+              <div class="preview__img" id="previewImg"></div>
+              <div class="preview__meta">
+                <span class="preview__num" id="previewNum">01/06</span>
+                <span class="preview__label" id="previewLabel">Smartphone</span>
+                <button class="preview__link" id="previewLink"><span>Browse category</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="nav__item"><a href="#edit" class="nav__link">New In</a></li>
+        <li class="nav__item"><a href="#departments" class="nav__link">PC Builder</a></li>
+        <li class="nav__item"><a href="#offer" class="nav__link">Offers</a></li>
+      </ul>
+
+      <form class="search" id="searchForm" role="search">
+        <svg class="search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="searchInput" placeholder="Search device" aria-label="Search device" autocomplete="off" />
+        <kbd class="search__key">/</kbd>
+      </form>
+
+      <div class="nav__actions">
+        <button class="icon-btn" id="wishlistBtn" aria-label="Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span class="badge" id="wishlistCount" hidden>0</span>
+        </button>
+        <button class="icon-btn" id="cartBtn" aria-label="Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1 13.2a1 1 0 0 1-1 .8H7a1 1 0 0 1-1-.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+          <span class="badge" id="cartCount" hidden>0</span>
+        </button>
+        <a class="btn-signin" id="signinBtn" href="signin.html" data-action="signin">Sign in</a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ 2. Hero ============ -->
+    <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Featured categories">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="stage__tilt" id="stageTilt">
+          <div class="stage__floor"><span class="stage__glare"></span></div>
+          <div class="stage__orbit"></div>
+          <div class="stage__core"></div>
+          <div class="stage__ring" id="ring"></div>
+        </div>
+      </div>
+
+      <div class="hero__inner">
+        <div class="hero__text" id="heroText" aria-live="polite">
+          <p class="hero__label" id="heroLabel">01/06 — SMARTPHONES</p>
+          <h1 class="hero__title" id="heroTitle">Pocket-sized<br /><em>Flagships</em></h1>
+          <p class="hero__desc" id="heroDesc">Flagship cameras, Titanium frames, all-day Silicone</p>
+          <div class="hero__actions">
+            <button class="hero__btn" id="heroBtn">
+              <span id="heroBtnLabel">Shop Smartphones</span>
+              <span class="hero__btn-circle" aria-hidden="true">→</span>
+            </button>
+            <a href="#departments" class="hero__browse">Browse all 6 categories</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__bottom">
+        <span class="hero__wordmark" aria-hidden="true">Nexora</span>
+        <ol class="hero__nav" id="heroNav"></ol>
+        <div class="hero__cue">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.8-2.4L4.5 16a1.5 1.5 0 0 1 2.3-2L9 16"/></svg>
+          <span>Drag the ring</span>
+          <span class="hero__cue-line"></span>
+          <span>Scroll</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="light">
+      <!-- ============ 3. Warranty strip, statement, metrics ============ -->
+      <section class="strip" aria-label="Guarantees">
+        <div class="strip__item">
+          <span class="roll"><span>sealed manufacturer warranty</span><span>sealed manufacturer warranty</span></span>
+        </div>
+        <svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>
+        <div class="strip__item">
+          <span class="roll"><span>free express delivery over ₹5,000</span><span>free express delivery over ₹5,000</span></span>
+        </div>
+      </section>
+
+      <section class="statement container">
+        <p class="eyebrow">— Y NEXORA</p>
+        <div>
+          <p class="statement__text" id="statement">We can carry fewer devices than a marketplace -- on purpose. Everyone is sourced from the brand, checked against the serial, and shipped sealed with the full warranty. Less scrolling. More certainty.</p>
+          <dl class="metrics">
+            <div><dt>24</dt><dd>Flagship devices in stock.</dd></div>
+            <div><dt>6</dt><dd>curated categories</dd></div>
+            <div><dt>24H</dt><dd>dispatch window</dd></div>
+            <div><dt>7 day</dt><dd>replacement guarantee</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ============ 4. Departments ============ -->
+      <section class="departments container" id="departments">
+        <p class="eyebrow">— DEPARTMENTS</p>
+        <div class="section-head">
+          <h2 class="h2">6 aisles, <em>nothing</em> filler.</h2>
+          <p class="section-head__aside">Pick a department to see every device we stock in it, with live prices and stock.</p>
+        </div>
+        <div class="dept-grid" id="deptGrid"></div>
+      </section>
+
+      <!-- ============ 5. The Edit ============ -->
+      <section class="edit container" id="edit">
+        <p class="eyebrow">— THE EDIT</p>
+        <div class="section-head section-head--edit">
+          <h2 class="h2 h2--edit">What people are <em>actually</em><br />buying</h2>
+          <div class="tabs" id="editTabs" role="tablist">
+            <span class="tabs__indicator" id="tabsIndicator"></span>
+            <button role="tab" class="is-active" aria-selected="true" data-collection="editors">Editor's picks</button>
+            <button role="tab" aria-selected="false" data-collection="trending">Trending</button>
+            <button role="tab" aria-selected="false" data-collection="landed">Just landed</button>
+          </div>
+        </div>
+        <div class="cards" id="editCards"></div>
+        <div class="edit__more">
+          <a class="btn-pill" id="seeAllBtn" href="catalog.html"><span id="seeAllLabel">See All Editors Picks</span><span class="btn-pill__circle">→</span></a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ 6. Spotlight ============ -->
+    <section class="spotlight" id="spotlight">
+      <div class="spotlight__sticky">
+        <div class="spotlight__track" id="spotTrack">
+          <div class="spotlight__intro">
+            <p class="eyebrow">— SPOTLIGHT</p>
+            <h2 class="spotlight__title">Built to be <em>Held.</em></h2>
+            <p class="spotlight__copy">The devices of our team reach for first. Then scroll to move through them, and each opens with its full specs and live stocks.</p>
+          </div>
+        </div>
+        <div class="spotlight__progress" aria-hidden="true"><span id="spotProgress"></span></div>
+      </div>
+    </section>
+
+    <!-- ============ 7. Offer ============ -->
+    <section class="offer" id="offer">
+      <div class="offer__inner container">
+        <div class="offer__left">
+          <p class="offer__kicker">on the first order</p>
+          <h2 class="offer__title">10% off <em>your first device</em></h2>
+          <p class="offer__sub">Apply at checkout on any product in the online store</p>
+          <div class="coupon">
+            <span class="coupon__code" id="couponCode">Nexora 10</span>
+            <button class="coupon__copy" id="couponCopy" aria-label="Copy coupon code">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="offer__right">
+          <p class="offer__closes">offer closes in</p>
+          <div class="countdown" id="countdown">
+            <div><span data-unit="days">00</span><small>days</small></div>
+            <div><span data-unit="hours">00</span><small>hours</small></div>
+            <div><span data-unit="minutes">00</span><small>minutes</small></div>
+            <div><span data-unit="seconds">00</span><small>seconds</small></div>
+          </div>
+          <a href="#departments" class="btn-pill btn-pill--light">Start shopping<span class="btn-pill__circle">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="light">
+      <!-- ============ 8. Features + partners ============ -->
+      <section class="features container" id="features" aria-label="Why NEXORA">
+        <div class="feature">
+          <span class="feature__icon"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>
+          <h3>Sealed and Genuine</h3>
+          <p>Brand source talk with serials. You can verify with the manufacturer.</p>
+        </div>
+        <div class="feature">
+          <span class="feature__icon"><svg viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+          <h3>Express by default</h3>
+          <p>Free next delivery in metros on orders above ₹5,000.</p>
+        </div>
+        <div class="feature">
+          <span class="feature__icon"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 12V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 12v3a3 3 0 0 1-3 3H3"/></svg></span>
+          <h3>7-day replacement</h3>
+          <p>Dead on arrival or damaged in transit? We swap it, no questions.</p>
+        </div>
+        <div class="feature">
+          <span class="feature__icon"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="5" height="6" rx="2"/><rect x="17" y="14" width="5" height="6" rx="2"/><path d="M20 20a3 3 0 0 1-3 2h-3"/></svg></span>
+          <h3>Humans on call</h3>
+          <p>Real specialist 24/7 who can tell you which model to skip.</p>
+        </div>
+      </section>
+
+      <section class="partners container" aria-label="Authorized Partners">
+        <div class="partners__head">
+          <h2 class="partners__title">Authorized Partners</h2>
+          <p class="partners__hint">Tap the brand to filter the catalog</p>
+        </div>
+        <div class="partners__row">
+          <button class="brand-word" data-brand="Apple">Apple</button>
+          <span class="partners__dot" aria-hidden="true"></span>
+          <button class="brand-word" data-brand="Samsung">Samsung</button>
+          <span class="partners__dot" aria-hidden="true"></span>
+          <button class="brand-word" data-brand="Sony">Sony</button>
+        </div>
+      </section>
+
+      <!-- ============ 9. Customers ============ -->
+      <section class="customers container" aria-label="Customers">
+        <ul class="customers__names" id="customerNames"></ul>
+        <figure class="customers__quote">
+          <span class="customers__marks" aria-hidden="true">“</span>
+          <blockquote id="customerQuote"></blockquote>
+          <figcaption id="customerBy"></figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <!-- ============ 10. The Drop + footer ============ -->
+    <section class="drop">
+      <div class="drop__inner container">
+        <div>
+          <p class="drop__kicker">THE DROP - THE DROP</p>
+          <h2 class="drop__title">One email a week.<br /><em>Only when it's worth</em></h2>
+        </div>
+        <form class="drop__form" id="dropForm" data-newsletter novalidate>
+          <div class="drop__field">
+            <input type="email" id="dropEmail" placeholder="you@domain.com" aria-label="Email address" required />
+            <button type="submit" class="drop__submit">Search <span aria-hidden="true">→</span></button>
+          </div>
+          <hr />
+          <p class="drop__note" id="dropNote" data-note>New launches, restocks, and the occasional honest - skip this one - . Unsubscribe anytime.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <hr class="footer__rule" />
+      <div class="footer__cols">
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>Nexora HQ, Koramangala, Bangalore 560034</li>
+            <li class="footer__phone"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+911800">+91 1800-NEXORA</a></li>
+            <li><a href="mailto:support@nexora.com">support@nexora.com</a></li>
+          </ul>
+          <div class="socials">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></a>
+            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X"><svg viewBox="0 0 24 24"><path d="M22 5.9c-.7.3-1.5.6-2.4.7.9-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1a4.1 4.1 0 0 0-7 3.7A11.6 11.6 0 0 1 3.4 4.7a4.1 4.1 0 0 0 1.3 5.5c-.7 0-1.3-.2-1.9-.5 0 2 1.4 3.7 3.3 4.1-.6.2-1.2.2-1.9.1.5 1.6 2 2.8 3.8 2.9A8.2 8.2 0 0 1 2 18.4 11.6 11.6 0 0 0 8.3 20c7.5 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2z"/></svg></a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul id="footerShop"></ul>
+        </div>
+        <div>
+          <h4>Account</h4>
+          <ul>
+            <li><a href="signin.html" data-action="profile">Profile</a></li>
+            <li><a href="#" data-action="cart">Orders</a></li>
+            <li><a href="#" data-action="wishlist">Wishlist</a></li>
+            <li><a href="#" data-action="cart">Cart</a></li>
+            <li><a href="signin.html">Sign in</a></li>
+            <li><a href="signin.html?mode=signup">Create account</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html#statement">About</a></li>
+            <li><a href="mailto:support@nexora.com">Contact</a></li>
+            <li><a href="index.html#features">FAQ</a></li>
+            <li><a href="index.html#offer">Offers</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__wordmark" aria-hidden="true"><span>nexora</span></div>
+      <hr class="footer__rule" />
+      <div class="footer__bottom">
+        <p>© 2026 Nexora Technologies Private Limited.</p>
+        <button class="to-top" id="toTop">Back to Top <span class="to-top__circle" aria-hidden="true">↑</span></button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Drawer: catalogue / product detail / wishlist / cart -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__backdrop" data-close></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <header class="drawer__head">
+        <h3 id="drawerTitle">Catalog</h3>
+        <button class="drawer__close" data-close aria-label="Close">✕</button>
+      </header>
+      <div class="drawer__body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
