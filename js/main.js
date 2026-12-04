@@ -87,17 +87,21 @@
   store.subscribe(syncCounts);
 
   // Product card used by The Edit (home) and the Explore Catalog page
-  const cardHTML = (p, { brand = false } = {}) => `
-    <article class="card">
+  // Product card: photo (or drawing), rating first, then name and prices.
+  // The "+ Add" pill expands whenever the card is hovered.
+  const productImage = (p, alt = false) => (p.photo
+    ? `<img class="card__photo${alt ? " card__photo--alt" : ""}" src="${p.photo}" alt="${alt ? "" : esc(p.name)}" loading="lazy" />`
+    : art(p.img));
+  const cardHTML = (p) => `
+    <article class="card ${p.photo ? "card--photo" : ""}">
       <div class="card__media" data-product="${p.id}">
         <button class="heart" data-wish="${p.id}" aria-label="Add ${esc(p.name)} to wishlist">${HEART}</button>
-        <span class="card__img card__img--main">${art(p.img)}</span>
-        <span class="card__img card__img--alt">${art(p.img)}</span>
+        <span class="card__img card__img--main">${productImage(p)}</span>
+        <span class="card__img card__img--alt">${productImage(p, true)}</span>
       </div>
       <div class="card__body">
-        ${brand ? `<p class="card__brand">${esc(p.brand)}</p>` : ""}
-        <h3 class="card__name" data-product="${p.id}">${esc(p.name)}</h3>
         <p class="card__rating">${STAR}<b>${p.rating}</b> (${p.reviews})</p>
+        <h3 class="card__name" data-product="${p.id}">${esc(p.name)}</h3>
         <div class="card__prices"><span class="price">${rupees(p.price)}</span><span class="mrp">${rupees(p.mrp)}</span></div>
         <button class="add" data-add="${p.id}" aria-label="Add ${esc(p.name)} to cart"><span class="add__plus">+</span><span class="add__label">Add</span></button>
       </div>
@@ -135,7 +139,7 @@
 
   const rowHTML = (p, actions) => `
     <div class="row">
-      <div class="row__img" data-product="${p.id}">${art(p.img)}</div>
+      <div class="row__img" data-product="${p.id}">${productImage(p)}</div>
       <div>
         <p class="row__name" data-product="${p.id}">${esc(p.name)}</p>
         <p class="row__meta">${rupees(p.price)} · ${p.stock > 0 ? `${p.stock} in stock` : "Out of stock"}</p>
@@ -183,7 +187,7 @@
     if (!p) return;
     const price = priceOverride || p.price;
     const html = `
-      <div class="detail__img">${art(p.img)}</div>
+      <div class="detail__img">${productImage(p)}</div>
       <p class="detail__brand">${esc(p.brand)} · ${esc(catById[p.cat]?.single || "Display")}</p>
       <h4 class="detail__name">${esc(p.name)}</h4>
       ${p.chip ? `<p class="row__meta" style="margin-top:4px">${esc(p.chip)}</p>` : ""}

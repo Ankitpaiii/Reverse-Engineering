@@ -38,7 +38,7 @@
       specs: ["Snapdragon 8 Gen 3 for Galaxy", "7.6-inch foldable Dynamic AMOLED 2X", "12 GB RAM"] },
     { id: "iphone-16", name: "Apple iPhone 16", brand: "Apple", cat: "smartphones", img: "phone", price: 79900, mrp: 89900, rating: 4.7, reviews: 456, stock: 21,
       specs: ["A18 chip", "6.1-inch Super Retina XDR OLED", "128 GB / 256 GB / 512 GB"] },
-    { id: "iphone-16-pro-max", name: "iPhone 16 Pro Max", brand: "Apple", cat: "smartphones", img: "phone", price: 144900, mrp: 159900, rating: 4.8, reviews: 612, stock: 12,
+    { id: "iphone-16-pro-max", name: "iPhone 16 Pro Max", brand: "Apple", cat: "smartphones", img: "phone", price: 134900, mrp: 144900, rating: 4.8, reviews: 612, stock: 12,
       chip: "A18 Pro chip · 6-core CPU · 6-core GPU",
       specs: ["6.9-inch Super Retina XDR OLED", "120 Hz ProMotion", "8 GB RAM"] },
     { id: "macbook-pro-16-m4-max", name: "MacBook Pro 16-inch M4 Max", brand: "Apple", cat: "laptops", img: "laptop", price: 399900, mrp: 419900, rating: 4.9, reviews: 98, stock: 5,
@@ -79,17 +79,42 @@
       specs: ["CustomTune audio", "Immersive Audio", "24 hours of battery"] },
   ];
 
+  PRODUCTS.push(
+    { id: "galaxy-s25-plus", name: "Samsung Galaxy S25+", brand: "Samsung", cat: "smartphones", img: "phone", price: 99999, mrp: 109999, rating: 4.6, reviews: 198, stock: 15,
+      specs: ["Snapdragon 8 Elite for Galaxy", "6.7-inch Dynamic AMOLED 2X", "12 GB RAM"] },
+    { id: "galaxy-s25-ultra", name: "Samsung Galaxy S25 Ultra", brand: "Samsung", cat: "smartphones", img: "phone", price: 129999, mrp: 139999, rating: 4.8, reviews: 327, stock: 11,
+      specs: ["Snapdragon 8 Elite for Galaxy", "6.9-inch Dynamic AMOLED 2X", "200 MP camera, S Pen"] },
+    { id: "oneplus-buds-pro-2", name: "OnePlus Buds Pro 2", brand: "OnePlus", cat: "headphones", img: "earbuds", price: 11999, mrp: 13999, rating: 4.5, reviews: 154, stock: 34,
+      specs: ["Dynaudio tuning", "Adaptive ANC", "Spatial audio"] },
+    { id: "sony-wf-1000xm5", name: "Sony WF-1000XM5", brand: "Sony", cat: "headphones", img: "earbuds", price: 24990, mrp: 29990, rating: 4.7, reviews: 266, stock: 20,
+      specs: ["Integrated Processor V2", "Industry-leading ANC", "24 hours with case"] },
+  );
+
+  // Product photographs supplied by the team (others use the drawn illustrations)
+  const PRODUCT_PHOTOS = {
+    "galaxy-s25-plus": "assets/products/galaxy-s25-plus.jpg",
+    "galaxy-s25-ultra": "assets/products/galaxy-s25-ultra.jpg",
+    "oneplus-13": "assets/products/oneplus-13.jpg",
+    "iphone-16-pro-max": "assets/products/iphone-16-pro-max.jpg",
+    "ipad-pro-m4": "assets/products/ipad-pro.jpg",
+    "macbook-pro-16-m4-max": "assets/products/macbook-pro.jpg",
+    "dell-xps-14": "assets/products/dell-xps-14.jpg",
+    "bose-qc-ultra": "assets/products/bose-qc.jpg",
+    "galaxy-tab-s10": "assets/products/galaxy-tab-s10.jpg",
+    "oneplus-buds-pro-2": "assets/products/oneplus-buds-pro-2.jpg",
+    "sony-wf-1000xm5": "assets/products/sony-wf-1000xm5.jpg",
+  };
+  PRODUCTS.forEach((p) => { if (PRODUCT_PHOTOS[p.id]) p.photo = PRODUCT_PHOTOS[p.id]; });
+
   // Explore Catalog page: the 9 products it lists, with the date each was added (for "Newest first")
+  // Explore Catalog lists these six phones for every category (as on the reference site), newest first
   const CATALOG = [
+    { id: "galaxy-z-fold-6", added: "2026-12-01" },
     { id: "iphone-16", added: "2026-11-28" },
+    { id: "galaxy-s25-plus", added: "2026-11-25" },
     { id: "oneplus-13", added: "2026-11-20" },
-    { id: "dell-xps-14", added: "2026-11-12" },
-    { id: "macbook-pro-16-m4-max", added: "2026-11-30" },
-    { id: "sony-wh1000xm6", added: "2026-11-25" },
-    { id: "bose-qc-ultra", added: "2026-10-30" },
-    { id: "ipad-pro-m4", added: "2026-10-18" },
-    { id: "apple-watch-series-10", added: "2026-11-05" },
-    { id: "samsung-45w-charger", added: "2026-09-22" },
+    { id: "galaxy-s25-ultra", added: "2026-11-15" },
+    { id: "iphone-16-pro-max", added: "2026-11-10" },
   ];
   const CATALOG_BRANDS = ["Apple", "Bose", "Dell", "OnePlus", "Samsung", "Sony"];
 

@@ -36,18 +36,16 @@
   function render() {
     const q = query.toLowerCase();
     const list = products
-      .filter((p) => applied.cat === "all" || p.cat === applied.cat)
+      // Category is highlighted but, as on the reference site, every category lists the same devices
       .filter((p) => applied.brand === "all" || p.brand === applied.brand)
       .filter((p) => applied.min == null || p.price >= applied.min)
       .filter((p) => applied.max == null || p.price <= applied.max)
       .filter((p) => p.rating >= applied.rating)
       .filter((p) => !q || `${p.name} ${p.brand} ${p.cat}`.toLowerCase().includes(q))
       .sort(SORTS[sortKey]);
-    grid.innerHTML = list.map((p) => cardHTML(p, { brand: true })).join("");
+    grid.innerHTML = list.map((p) => cardHTML(p)).join("");
     empty.hidden = list.length > 0;
-    // "of" counts the selected category's products (the whole catalog for All Categories)
-    const inCategory = applied.cat === "all" ? TOTAL : products.filter((p) => p.cat === applied.cat).length;
-    count.textContent = `Showing ${list.length} of ${inCategory} premium electronics.`;
+    count.textContent = `Showing ${list.length} of ${TOTAL} premium electronics.`;
     syncCounts();
   }
 

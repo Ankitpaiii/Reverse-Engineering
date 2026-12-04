@@ -9,7 +9,7 @@
     $("#wishSignedIn").hidden = !signedIn;
     if (!signedIn) return;
     const ids = store.wishlist();
-    $("#wishGrid").innerHTML = ids.map((id) => cardHTML(byId[id], { brand: true })).join("");
+    $("#wishGrid").innerHTML = ids.map((id) => cardHTML(byId[id])).join("");
     $("#wishNone").hidden = ids.length > 0;
     $("#wishCount").textContent = `${ids.length} saved device${ids.length === 1 ? "" : "s"}`;
     syncCounts();
