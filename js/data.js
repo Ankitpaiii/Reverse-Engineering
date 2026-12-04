@@ -103,8 +103,6 @@
     "galaxy-tab-s10": "assets/products/galaxy-tab-s10.jpg",
     "oneplus-buds-pro-2": "assets/products/oneplus-buds-pro-2.jpg",
     "sony-wf-1000xm5": "assets/products/sony-wf-1000xm5.jpg",
-    "apple-watch-series-10": "assets/smartwatch.png",
-    "sony-wh1000xm6": "assets/headphones.png",
   };
   PRODUCTS.forEach((p) => { if (PRODUCT_PHOTOS[p.id]) p.photo = PRODUCT_PHOTOS[p.id]; });
 

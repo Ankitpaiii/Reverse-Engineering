@@ -48,7 +48,6 @@
   function setSlide() {
     const i = mod(step);
     tgt = -step * STEP;
-    kick();
     navItems.forEach((el, k) => {
       el.classList.toggle("is-active", k === i);
       const line = el.querySelector(".hero__nav-line");
@@ -86,29 +85,24 @@
     schedule();
   }
 
-  // Render loop: eases the rotation and shades panels by their distance from the front.
-  // Performance: it only runs while the ring is actually moving, and shading uses a cheap
-  // dark overlay (opacity) instead of re-blurring large images every frame.
+  // Render loop: ease the rotation, blur/dim panels by their distance from the front
   const last = panels.map(() => -1);
-  let running = false;
-  function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
   function frame() {
     if (!dragging) cur += (tgt - cur) * 0.07;
-    const settled = !dragging && Math.abs(tgt - cur) < 0.01;
-    if (settled) cur = tgt;
-    ring.style.setProperty("--rot", cur.toFixed(2) + "deg");
+    if (Math.abs(tgt - cur) < 0.01 && !dragging) cur = tgt;
+    ring.style.setProperty("--rot", cur + "deg");
     panels.forEach((el, i) => {
       const ang = ((i * STEP + cur) % 360 + 540) % 360 - 180; // -180..180, 0 = front
-      const key = Math.round(ang);
+      const d = Math.abs(ang) / 180;
+      const key = Math.round(ang * 2);
       if (key === last[i]) return;
       last[i] = key;
-      const d = Math.abs(ang) / 180;
-      // Panels swinging to the left get darker (still visible); the right side stays brighter
+      // Panels swinging to the left side get darker (but stay visible); the right side stays brighter
       const leftShade = Math.max(0, -Math.sin((ang * Math.PI) / 180)) * 0.3;
-      el.style.setProperty("--shade", Math.min(0.65, d * 0.4 + leftShade).toFixed(2));
+      el.style.filter = `blur(${(d * 1.2).toFixed(2)}px) brightness(${Math.max(0.35, 1 - d * 0.4 - leftShade).toFixed(2)})`;
+      el.style.opacity = "1";
       el.style.zIndex = String(200 - Math.round(d * 200)); // front panel on top
     });
-    if (settled) { running = false; return; }
     requestAnimationFrame(frame);
   }
 
@@ -118,26 +112,18 @@
     clearTimeout(autoTimer);
     heroNav.classList.add("is-paused");
   });
-  // Pointer tilt is applied at most once per frame (pointermove can fire far more often)
-  let tiltPending = null;
   window.addEventListener("pointermove", (e) => {
-    if (!tiltPending) {
-      requestAnimationFrame(() => {
-        const ev = tiltPending; tiltPending = null;
-        const r = hero.getBoundingClientRect();
-        if (ev.clientY < r.top || ev.clientY > r.bottom) return;
-        const x = (ev.clientX - r.left) / r.width - 0.5, y = (ev.clientY - r.top) / r.height - 0.5;
-        stageTilt.style.setProperty("--ty", (x * 8).toFixed(1) + "deg");
-        stageTilt.style.setProperty("--tx", (-y * 6).toFixed(1) + "deg");
-      });
+    const r = hero.getBoundingClientRect();
+    if (e.clientY >= r.top && e.clientY <= r.bottom) {
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      stageTilt.style.setProperty("--ty", (x * 8).toFixed(2) + "deg");
+      stageTilt.style.setProperty("--tx", (-y * 6).toFixed(2) + "deg");
     }
-    tiltPending = e;
     if (!dragging) return;
     const dx = e.clientX - startX;
     if (!moved && Math.abs(dx) < 5) return;
     if (!moved) { moved = true; stage.classList.add("is-dragging"); }
     cur = baseRot + dx * 0.3;
-    kick();
   });
   const endDrag = () => {
     if (!dragging) return;
@@ -154,7 +140,7 @@
 
   setSlide();
   schedule();
-  kick();
+  requestAnimationFrame(frame);
 
   /* ===================== Hero: snow drifting in the top-right corner ===================== */
   const snow = $("#snow");
@@ -162,11 +148,11 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let flakes = [], sw = 0, sh = 0, heroVisible = true;
   function sizeSnow() {
-    const dpr = 1; // snow is tiny dots; full-resolution canvases only cost performance
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     sw = snow.clientWidth; sh = snow.clientHeight;
     snow.width = sw * dpr; snow.height = sh * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.round(clamp(sw / 30, 20, 50));
+    const count = Math.round(clamp(sw / 18, 30, 90));
     flakes = Array.from({ length: count }, () => newFlake(true));
   }
   function newFlake(anywhere) {
@@ -239,16 +225,10 @@
   $$(".reveal").forEach((el) => revealIO.observe(el));
 
   /* ===================== Departments ===================== */
-  // Tiles reuse the hero slideshow photos (falling back to the drawings if a slide has none)
-  const slidePhoto = Object.fromEntries(SLIDES.filter((s) => s.photo).map((s) => [s.cat, s]));
   $("#deptGrid").innerHTML = CATEGORIES.map((c) => {
     const count = PRODUCTS.filter((p) => p.cat === c.id).length;
-    const s = slidePhoto[c.id];
-    const media = s
-      ? `<img class="dept__photo dept__photo--${s.photoCrop || "cover"}" src="${s.photo}" alt="" loading="lazy" />`
-      : `<span class="dept__img">${art(c.img)}</span>`;
-    return `<button class="dept ${s ? "dept--photo" : ""}" data-cat="${c.id}">
-      ${media}
+    return `<button class="dept" data-cat="${c.id}">
+      <span class="dept__img">${art(c.img)}</span>
       <span class="dept__name">${c.name}</span>
       <span class="dept__meta">${count} devices in stock</span>
       <span class="dept__arrow" aria-hidden="true">→</span>
@@ -307,9 +287,7 @@
     const price = p.spotlightPrice || p.price;
     return `<button class="spot ${v.wide ? "spot--wide" : ""}" data-product="${id}" data-price="${price}">
       ${v.badge && p.badge ? `<span class="spot__badge">${esc(p.badge)}</span>` : ""}
-      ${p.photo
-        ? `<img class="spot__photo" src="${p.photo}" alt="" loading="lazy" />`
-        : `<span class="spot__img">${art(p.img)}</span>`}
+      <span class="spot__img">${art(p.img)}</span>
       <span class="spot__info">
         <span class="spot__name">${esc(p.name)}</span>
         ${v.chip && p.chip ? `<span class="spot__chip">${esc(p.chip)}</span>` : ""}
