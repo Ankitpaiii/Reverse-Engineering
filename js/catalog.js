@@ -62,8 +62,15 @@
     form.querySelector(`input[name="brand"][value="${s.brand}"]`).checked = true;
     $("#priceMin").value = s.min ?? "";
     $("#priceMax").value = s.max ?? "";
-    $$('input[name="rating"]', form).forEach((r) => { r.checked = Number(r.value) === s.rating; });
+    $$('input[name="rating"]', form).forEach((r) => { r.checked = Number(r.value) === s.rating; r.dataset.was = r.checked ? "1" : ""; });
   }
+  // Rating options act like toggles: clicking the selected one again clears it
+  const ratings = $$('input[name="rating"]', form);
+  ratings.forEach((r) => r.addEventListener("click", () => {
+    if (r.dataset.was === "1") r.checked = false;
+    ratings.forEach((x) => { x.dataset.was = x.checked ? "1" : ""; });
+  }));
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     applied = readForm();

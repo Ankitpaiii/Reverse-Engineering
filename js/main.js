@@ -144,6 +144,15 @@
   // filter = { cat, brand, query, collection }
   function openCatalog(filter = {}) {
     if (catalogHook && !filter.collection) return catalogHook(filter);
+    // Category, brand and search links open the Explore Catalog page with that filter applied
+    if (!filter.collection && (filter.cat || filter.brand || filter.query)) {
+      const qs = new URLSearchParams();
+      if (filter.cat) qs.set("cat", filter.cat);
+      if (filter.brand) qs.set("brand", filter.brand);
+      if (filter.query) qs.set("q", filter.query);
+      location.href = `catalog.html?${qs}`;
+      return;
+    }
     let items = PRODUCTS;
     let title = "All devices";
     if (filter.collection) { items = COLLECTIONS[filter.collection].items.map((id) => byId[id]); title = COLLECTIONS[filter.collection].name; }
@@ -428,7 +437,13 @@
   cats.forEach((el, i) => {
     el.addEventListener("mouseenter", () => showPreview(i));
     el.addEventListener("focus", () => showPreview(i));
-    el.addEventListener("click", (e) => { e.stopPropagation(); showPreview(i); });
+    // Hover/focus previews; clicking a category opens Explore Catalog with it selected
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      showPreview(i);
+      setMenu(false);
+      openCatalog({ cat: CATEGORIES[i].id });
+    });
     el.addEventListener("keydown", (e) => {
       if (e.key === "Enter") { setMenu(false); openCatalog({ cat: CATEGORIES[i].id }); }
       if (e.key === "ArrowDown") { e.preventDefault(); cats[(i + 1) % cats.length].focus(); }

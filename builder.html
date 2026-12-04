@@ -54,7 +54,7 @@
             </div>
           </div>
         </li>
-        <li class="nav__item"><a href="index.html#edit" class="nav__link">New In</a></li>
+        <li class="nav__item"><a href="catalog.html" class="nav__link">New In</a></li>
         <li class="nav__item"><a href="builder.html" class="nav__link" aria-current="page">PC Builder</a></li>
         <li class="nav__item"><a href="index.html#offer" class="nav__link">Offers</a></li>
       </ul>
@@ -71,7 +71,7 @@
           <span class="badge" id="wishlistCount" hidden>0</span>
         </button>
         <button class="icon-btn" id="cartBtn" aria-label="Cart">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1 13.2a1 1 0 0 1-1 .8H7a1 1 0 0 1-1-.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/><path d="M4.5 8h15l-1.2 12a1.2 1.2 0 0 1-1.2 1H6.9a1.2 1.2 0 0 1-1.2-1z"/><path d="M9 13.5a3.2 3.2 0 0 0 6 0"/></svg>
           <span class="badge" id="cartCount" hidden>0</span>
         </button>
         <a class="btn-signin" id="signinBtn" href="signin.html" data-action="signin">Sign in</a>
@@ -81,20 +81,19 @@
   </header>
 
   <main class="builder">
+    <!-- Heading row: slots, parts and summary all start on the same line below it -->
+    <div class="builder__head container">
+      <p class="eyebrow eyebrow--line">CUSTOM PC</p>
+      <h1 class="builder__title">Build your PC</h1>
+    </div>
     <div class="builder__grid container">
-      <!-- Left: heading + slots -->
+      <!-- Left: slots -->
       <aside class="builder__side">
-        <p class="eyebrow eyebrow--line">CUSTOM PC</p>
-        <h1 class="builder__title">Build your PC</h1>
         <ul class="slots" id="slotList" aria-label="PC parts"></ul>
       </aside>
 
       <!-- Middle: parts for the active slot -->
-      <section class="builder__parts" aria-labelledby="partsTitle">
-        <div class="builder__parts-head" id="partsHead">
-          <h2 id="partsTitle">Choose a processor</h2>
-          <span id="partsCount"></span>
-        </div>
+      <section class="builder__parts" id="partsHead" aria-label="Parts">
         <div class="pgrid" id="partsGrid"></div>
       </section>
 
@@ -102,16 +101,17 @@
       <aside class="summary" aria-label="Your build">
         <div class="rig-stage">
           <div class="rig" id="rig">
-            <div class="rig__spin">
-              <span class="layer layer--case" data-layer="case"></span>
-              <span class="layer layer--psu" data-layer="psu"></span>
-              <span class="layer layer--board" data-layer="board"></span>
-              <span class="layer layer--storage" data-layer="storage"></span>
+            <span class="layer layer--case" data-layer="case"></span>
+            <div class="mb" id="mb" data-form="micro">
+              <span class="mb__plate layer" data-layer="board"></span>
+              <span class="mb__chip layer" data-layer="board"></span>
+              <span class="layer layer--cooler" data-layer="cooler"></span>
               <span class="layer layer--cpu" data-layer="cpu"></span>
               <span class="layer layer--ram" data-layer="ram"><i></i><i></i></span>
-              <span class="layer layer--gpu" data-layer="gpu"></span>
-              <span class="layer layer--cooler" data-layer="cooler"></span>
+              <span class="layer layer--storage" data-layer="storage"></span>
             </div>
+            <span class="layer layer--psu" data-layer="psu"><i></i></span>
+            <span class="layer layer--gpu" data-layer="gpu"></span>
           </div>
           <div class="rig-tools" role="group" aria-label="View controls">
             <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
@@ -138,6 +138,7 @@
           <div><dt class="totals__adjust">Build adjustment</dt><dd id="sumAdjust">₹0</dd></div>
           <div class="totals__price"><dt>Price</dt><dd id="sumPrice">₹0</dd></div>
         </dl>
+        <p class="build-warn" id="buildWarn" role="alert" hidden></p>
         <p class="summary__hint" id="sumHint">Choose a part for each slot.</p>
 
         <button type="button" class="add-pc" id="addPc" disabled>
@@ -147,6 +148,23 @@
         <button type="button" class="start-again" id="startAgain">Start again</button>
       </aside>
     </div>
+  <!-- The Drop newsletter (same as the homepage) -->
+  <section class="drop">
+    <div class="drop__inner container">
+      <div>
+        <p class="drop__kicker drop__kicker--purple eyebrow--line">THE DROP</p>
+        <h2 class="drop__title drop__title--serif"><span class="nowrap">One email a week.</span><br /><em>Only when it's worth it.</em></h2>
+      </div>
+      <form class="drop__form" data-newsletter novalidate>
+        <div class="drop__field">
+          <input type="email" placeholder="you@domain.com" aria-label="Email address" required />
+          <button type="submit" class="drop__send" aria-label="Subscribe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <hr />
+        <p class="drop__note" data-note>New launches, restocks, and the occasional honest &ldquo;skip this one&rdquo;. Unsubscribe any<br />time.</p>
+      </form>
+    </div>
+  </section>
   </main>
 
   <footer class="footer">

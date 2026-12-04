@@ -30,35 +30,38 @@
       { id: "z790-max", brand: "Auron", name: "Auron Z790 Max", tags: ["Socket C17", "DDR5", "ATX"], price: 29900, stock: 60, watts: 38, socket: "C17", mem: "DDR5", form: "atx" },
     ],
     ram: [
-      { id: "ddr5-16", brand: "Pulse", name: "Pulse 16 GB (2×8)", tags: ["DDR5", "5600 MT/s"], caption: "Low-profile", price: 5400, stock: 80, watts: 6, mem: "DDR5" },
-      { id: "ddr5-32", brand: "Pulse", name: "Pulse 32 GB (2×16)", tags: ["DDR5", "6000 MT/s"], caption: "RGB", price: 9800, stock: 44, watts: 8, mem: "DDR5" },
-      { id: "ddr4-16", brand: "Pulse", name: "Pulse 16 GB (2×8)", tags: ["DDR4", "3200 MT/s"], caption: "Low-profile", price: 3600, stock: 70, watts: 5, mem: "DDR4" },
-      { id: "ddr4-32", brand: "Pulse", name: "Pulse 32 GB (2×16)", tags: ["DDR4", "3600 MT/s"], caption: "RGB", price: 6900, stock: 26, watts: 7, mem: "DDR4" },
+      { id: "ddr4-16", brand: "Pulse", name: "Pulse 16 GB (2×8)", tags: ["DDR4", "3200 MHz"], price: 3900, stock: 60, watts: 5, mem: "DDR4" },
+      { id: "ddr4-32", brand: "Pulse", name: "Pulse 32 GB (4×8)", tags: ["DDR4", "3600 MHz"], price: 7400, stock: 60, watts: 7, mem: "DDR4" },
+      { id: "ddr5-32", brand: "Pulse", name: "Pulse 32 GB\n(2×16)", tags: ["DDR5", "6000 MHz"], price: 9900, stock: 60, watts: 8, mem: "DDR5" },
+      { id: "ddr5-64", brand: "Pulse", name: "Pulse 64 GB\n(4×16)", tags: ["DDR5", "6400 MHz"], price: 19900, stock: 60, watts: 12, mem: "DDR5" },
     ],
     gpu: [
-      { id: "rx7600", brand: "Nova", name: "Nova RX 7600", tags: ["8 GB", "PCIe 4.0"], caption: "1080p high refresh", price: 26900, stock: 14, watts: 165 },
-      { id: "rtx4060", brand: "Nova", name: "Nova RTX 4060", tags: ["8 GB", "PCIe 4.0"], caption: "Efficient 1080p", price: 31500, stock: 23, watts: 115 },
-      { id: "rtx4070s", brand: "Nova", name: "Nova RTX 4070 Super", tags: ["12 GB", "PCIe 4.0"], caption: "1440p ultra", price: 58900, stock: 7, watts: 220 },
+      { id: "nova-4060", brand: "Nova", name: "Nova 4060", tags: ["8 GB", "115 W", "240"], price: 29900, stock: 60, watts: 115 },
+      { id: "vertex-rx7800", brand: "Vertex", name: "Vertex RX 7800", tags: ["16 GB", "263 W", "276"], price: 47900, stock: 60, watts: 263 },
+      { id: "nova-4070s", brand: "Nova", name: "Nova 4070 Super", tags: ["12 GB", "220 W", "305"], price: 58900, stock: 60, watts: 220 },
+      { id: "nova-4080s", brand: "Nova", name: "Nova 4080 Super", tags: ["16 GB", "320 W", "336"], price: 99900, stock: 60, watts: 320 },
     ],
     cooler: [
-      { id: "frost-120", brand: "Frost", name: "Frost 120 Air", tags: ["Air", "120 mm"], caption: "Tower cooler", price: 2400, stock: 55, watts: 4 },
-      { id: "frost-240", brand: "Frost", name: "Frost 240 AIO", tags: ["Liquid", "240 mm"], caption: "All-in-one", price: 7900, stock: 19, watts: 9 },
-      { id: "frost-360", brand: "Frost", name: "Frost 360 AIO", tags: ["Liquid", "360 mm"], caption: "All-in-one", price: 11500, stock: 8, watts: 12 },
+      { id: "breeze-120", brand: "Breeze", name: "Breeze 120", tags: ["Air", "125 tall"], price: 2900, stock: 60, watts: 4 },
+      { id: "breeze-tower-duo", brand: "Breeze", name: "Breeze Tower Duo", tags: ["Air", "165 tall"], price: 6900, stock: 60, watts: 6 },
+      { id: "tide-240", brand: "Tide", name: "Tide 240", tags: ["Liquid", "240 radiator"], price: 9900, stock: 60, watts: 9 },
+      { id: "tide-360", brand: "Tide", name: "Tide 360", tags: ["Liquid", "360 radiator"], price: 14900, stock: 60, watts: 12 },
     ],
     psu: [
-      { id: "volt-550", brand: "Volt", name: "Volt 550W", tags: ["80+ Bronze", "550 W"], caption: "Non-modular", price: 4200, stock: 40, watts: 0, capacity: 550 },
-      { id: "volt-650", brand: "Volt", name: "Volt 650W", tags: ["80+ Gold", "650 W"], caption: "Fully modular", price: 6900, stock: 31, watts: 0, capacity: 650 },
-      { id: "volt-850", brand: "Volt", name: "Volt 850W", tags: ["80+ Gold", "850 W"], caption: "Fully modular", price: 10900, stock: 16, watts: 0, capacity: 850 },
+      { id: "volt-450", brand: "Volt", name: "Volt 450", tags: ["450 W"], price: 3900, stock: 60, watts: 0, capacity: 450 },
+      { id: "volt-650", brand: "Volt", name: "Volt 650", tags: ["650 W"], price: 6400, stock: 60, watts: 0, capacity: 650 },
+      { id: "volt-850", brand: "Volt", name: "Volt 850", tags: ["850 W"], price: 10900, stock: 60, watts: 0, capacity: 850 },
+      { id: "volt-1000", brand: "Volt", name: "Volt 1000", tags: ["1000 W"], price: 15900, stock: 60, watts: 0, capacity: 1000 },
     ],
     case: [
-      { id: "shell-mini", brand: "Shell", name: "Shell Mini", tags: ["Mini-ITX", "Glass"], caption: "Small form factor", price: 5900, stock: 22, watts: 0, fits: ["mini"] },
-      { id: "shell-m2", brand: "Shell", name: "Shell M2", tags: ["Micro-ATX", "Mesh"], caption: "Compact tower", price: 4500, stock: 37, watts: 0, fits: ["mini", "micro"] },
-      { id: "shell-a5", brand: "Shell", name: "Shell A5", tags: ["ATX", "Glass"], caption: "Mid tower", price: 6800, stock: 29, watts: 0, fits: ["mini", "micro", "atx"] },
+      { id: "frame-mini", brand: "Frame", name: "Frame Mini", tags: ["Mini-ITX", "Compact"], price: 8900, stock: 60, watts: 0, fits: ["mini"] },
+      { id: "frame-mid", brand: "Frame", name: "Frame Mid", tags: ["Micro-ATX", "Glass Side"], price: 6900, stock: 60, watts: 0, fits: ["mini", "micro"] },
+      { id: "frame-tower", brand: "Frame", name: "Frame Tower", tags: ["ATX", "High Airflow"], price: 12900, stock: 60, watts: 0, fits: ["mini", "micro", "atx"] },
     ],
     storage: [
-      { id: "nvme-1", brand: "Drift", name: "Drift 1 TB NVMe", tags: ["PCIe 4.0", "7000 MB/s"], caption: "M.2 2280", price: 5900, stock: 64, watts: 5 },
-      { id: "nvme-2", brand: "Drift", name: "Drift 2 TB NVMe", tags: ["PCIe 4.0", "7000 MB/s"], caption: "M.2 2280", price: 10900, stock: 28, watts: 6 },
-      { id: "sata-1", brand: "Drift", name: "Drift 1 TB SATA", tags: ["SATA III", "550 MB/s"], caption: "2.5-inch SSD", price: 4600, stock: 45, watts: 3 },
+      { id: "flash-1tb", brand: "Flash", name: "Flash 1 TB", tags: ["Gen 4", "1 TB"], price: 5900, stock: 60, watts: 5 },
+      { id: "flash-2tb", brand: "Flash", name: "Flash 2 TB", tags: ["Gen 4", "2 TB"], price: 10900, stock: 60, watts: 6 },
+      { id: "flash-pro-2tb", brand: "Flash", name: "Flash Pro 2 TB", tags: ["Gen 5", "2 TB"], price: 19900, stock: 60, watts: 7 },
     ],
   };
   const BUNDLE_DISCOUNT = 0.0425; // applied once two or more parts are chosen
@@ -68,6 +71,7 @@
   let picks = {};
   try { picks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (_) { picks = {}; }
   let active = "cpu";
+  Object.keys(picks).forEach((k) => { if (!PARTS[k] || !PARTS[k].some((p) => p.id === picks[k])) delete picks[k]; });
   const part = (slot) => PARTS[slot].find((p) => p.id === picks[slot]);
   const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(picks)); } catch (_) { /* ignore */ } };
 
@@ -104,6 +108,7 @@
       return `<li><button type="button" class="slot ${s.id === active ? "is-active" : ""} ${p ? "is-chosen" : ""}" data-slot="${s.id}" aria-pressed="${s.id === active}">
         <span class="slot__name">${s.name}</span>
         <span class="slot__value">${p ? esc(p.name) : "Not chosen"}</span>
+        ${p ? '<span class="tick" aria-label="Chosen">✓</span>' : ""}
       </button></li>`;
     }).join("");
   }
@@ -118,46 +123,50 @@
   /* ---------- Render: parts grid ---------- */
   const grid = $("#partsGrid");
   function renderParts() {
-    const slot = SLOTS.find((s) => s.id === active);
-    $("#partsTitle").textContent = `Choose a ${slot.noun}`;
-    $("#partsCount").textContent = `${PARTS[active].length} options`;
+    // Every card looks the same; only the chosen one gets an outline and a green tick.
+    // Clashing parts are explained under the price when clicked (data-why), not greyed out.
     grid.innerHTML = PARTS[active].map((p) => {
       const why = incompatibility(active, p);
       const chosen = picks[active] === p.id;
-      return `<button type="button" class="pcard ${chosen ? "is-chosen" : ""}" data-part="${p.id}" ${why ? 'aria-disabled="true"' : ""}>
+      return `<button type="button" class="pcard ${chosen ? "is-chosen" : ""}" data-part="${p.id}" ${why ? `data-why="${esc(why)}"` : ""}>
         <span class="pcard__brand">${esc(p.brand)}</span>
         <span class="pcard__name">${esc(p.name)}</span>
         <span class="pcard__tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</span>
         ${p.caption ? `<span class="pcard__caption">${esc(p.caption)}</span>` : ""}
         <span class="pcard__foot"><b>${rupees(p.price)}</b><em>${p.stock} left</em></span>
-        ${why ? `<span class="pcard__warn">${esc(why)}</span>` : ""}
-        ${chosen ? '<span class="pcard__check" aria-hidden="true">✓</span>' : ""}
+        ${chosen ? '<span class="tick pcard__check" aria-label="Chosen">✓</span>' : ""}
       </button>`;
     }).join("");
   }
   grid.addEventListener("click", (e) => {
     const b = e.target.closest("[data-part]");
     if (!b) return;
-    if (b.getAttribute("aria-disabled") === "true") { toast(b.querySelector(".pcard__warn").textContent); return; }
+    // Incompatible parts can't be picked; the reason shows under the price, never on the card
+    if (b.dataset.why) {
+      const p = PARTS[active].find((x) => x.id === b.dataset.part);
+      showWarn(`${p.name}: ${b.dataset.why}.`);
+      return;
+    }
+    showWarn("");
     const id = b.dataset.part;
     if (picks[active] === id) delete picks[active];
     else picks[active] = id;
     save();
-    // Move on to the next empty slot to keep the flow quick
-    if (picks[active]) {
-      const next = SLOTS.find((s) => !picks[s.id]);
-      if (next) active = next.id;
-    }
-    render();
+    render(); // stay on the same slot; the visitor moves on by choosing another slot
   });
 
   /* ---------- Render: 3D preview + summary ---------- */
   const rig = $("#rig");
   function renderPreview() {
-    SLOTS.forEach((s) => rig.querySelector(`[data-layer="${s.id}"]`)?.classList.toggle("is-on", !!picks[s.id]));
-    const count = SLOTS.filter((s) => picks[s.id]).length;
+    const hasBoard = !!part("board");
+    SLOTS.forEach((s) => rig.querySelectorAll(`[data-layer="${s.id}"]`).forEach((el) => {
+      const onBoard = el.closest(".mb") && hasBoard; // the board drawing always shows all its coloured blocks
+      el.classList.toggle("is-on", !!part(s.id) || !!onBoard);
+    }));
+    $("#mb").dataset.form = part("board")?.form || "micro";
+    const count = SLOTS.filter((s) => part(s.id)).length;
     $("#rigEmpty").hidden = count > 0;
-    $("#buildChips").innerHTML = SLOTS.filter((s) => picks[s.id]).map((s) => `<span>${s.name}</span>`).join("");
+    $("#buildChips").innerHTML = SLOTS.filter((s) => part(s.id)).map((s) => `<span>${s.name}</span>`).join("");
     const w = powerUse();
     $("#powerUse").textContent = `${w}W`;
     const t = totals();
@@ -168,6 +177,9 @@
     $("#sumHint").textContent = missing ? `Choose a part for each slot. ${missing} slot${missing > 1 ? "s" : ""} to go.` : "Every slot is filled. Your PC is ready.";
     $("#addPc").disabled = t.count === 0;
   }
+
+  const warnEl = $("#buildWarn");
+  function showWarn(msg) { warnEl.textContent = msg; warnEl.hidden = !msg; }
 
   function render() { renderSlots(); renderParts(); renderPreview(); }
 
@@ -180,22 +192,12 @@
   explode.addEventListener("input", setExplode);
   setExplode();
 
-  /* ---------- 3D build: auto-rotates; hold and drag to turn/tilt it ---------- */
+  /* ---------- 3D build: no automatic motion; hold and drag to rotate it.
+     Reset shows the front, tilted slightly with the left side further back. ---------- */
   const stage = $(".rig-stage");
-  const spin = $(".rig__spin");
-  let rz = 0, rx = 58, zoom = 1, dragging = false, lastX = 0, lastY = 0, idleUntil = 0;
-  function tickRig(now) {
-    if (!dragging && now > idleUntil) rz += 0.25;
-    rig.style.transform = `scale(${zoom}) rotateX(${rx}deg)`;
-    spin.style.transform = `rotateZ(${rz}deg)`;
-    requestAnimationFrame(tickRig);
-  // Zoom in / out and reset to the default front view
-  const setZoom = (z) => { zoom = Math.min(2.2, Math.max(0.6, z)); };
-  $("#zoomIn").addEventListener("click", () => setZoom(zoom + 0.2));
-  $("#zoomOut").addEventListener("click", () => setZoom(zoom - 0.2));
-  $("#viewReset").addEventListener("click", () => { zoom = 1; rx = 58; rz = 0; idleUntil = performance.now() + 2500; });
-  $(".rig-tools").addEventListener("pointerdown", (e) => e.stopPropagation());
-  }
+  const FRONT = { rx: -6, ry: -22 };
+  let rx = FRONT.rx, ry = FRONT.ry, zoom = 1, dragging = false, lastX = 0, lastY = 0;
+  const applyView = () => { rig.style.transform = `scale(${zoom}) rotateX(${rx}deg) rotateY(${ry}deg)`; };
   stage.addEventListener("pointerdown", (e) => {
     dragging = true; lastX = e.clientX; lastY = e.clientY;
     stage.setPointerCapture(e.pointerId);
@@ -203,20 +205,26 @@
   });
   stage.addEventListener("pointermove", (e) => {
     if (!dragging) return;
-    rz += (e.clientX - lastX) * 0.6;
-    rx = Math.min(80, Math.max(15, rx - (e.clientY - lastY) * 0.4));
+    ry += (e.clientX - lastX) * 0.5;
+    rx = Math.min(70, Math.max(-70, rx - (e.clientY - lastY) * 0.4));
     lastX = e.clientX; lastY = e.clientY;
+    applyView();
   });
-  const stopDrag = () => { dragging = false; idleUntil = performance.now() + 2500; stage.classList.remove("is-dragging"); };
+  const stopDrag = () => { dragging = false; stage.classList.remove("is-dragging"); };
   stage.addEventListener("pointerup", stopDrag);
   stage.addEventListener("pointercancel", stopDrag);
-  requestAnimationFrame(tickRig);
+  const setZoom = (z) => { zoom = Math.min(2.2, Math.max(0.6, z)); applyView(); };
+  $("#zoomIn").addEventListener("click", () => setZoom(zoom + 0.2));
+  $("#zoomOut").addEventListener("click", () => setZoom(zoom - 0.2));
+  $("#viewReset").addEventListener("click", () => { zoom = 1; rx = FRONT.rx; ry = FRONT.ry; applyView(); });
+  $(".rig-tools").addEventListener("pointerdown", (e) => e.stopPropagation());
+  applyView();
 
   /* ---------- Actions ---------- */
   $("#addPc").addEventListener("click", () => {
     const t = totals();
     if (!t.count) return;
-    const chosen = SLOTS.filter((s) => picks[s.id]).map((s) => part(s.id));
+    const chosen = SLOTS.filter((s) => part(s.id)).map((s) => part(s.id));
     const id = "custom-pc-" + chosen.map((p) => p.id).join("-");
     registerProduct({
       id, name: "Custom PC", brand: "Nexora", cat: "custom", img: "laptop",
@@ -229,6 +237,7 @@
   $("#startAgain").addEventListener("click", () => {
     picks = {};
     active = "cpu";
+    showWarn("");
     save();
     explode.value = 0;
     setExplode();

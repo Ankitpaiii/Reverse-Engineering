@@ -54,7 +54,7 @@
             </div>
           </div>
         </li>
-        <li class="nav__item"><a href="index.html#edit" class="nav__link">New In</a></li>
+        <li class="nav__item"><a href="catalog.html" class="nav__link">New In</a></li>
         <li class="nav__item"><a href="builder.html" class="nav__link">PC Builder</a></li>
         <li class="nav__item"><a href="index.html#offer" class="nav__link">Offers</a></li>
       </ul>
@@ -71,7 +71,7 @@
           <span class="badge" id="wishlistCount" hidden>0</span>
         </button>
         <button class="icon-btn" id="cartBtn" aria-label="Cart">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1 13.2a1 1 0 0 1-1 .8H7a1 1 0 0 1-1-.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/><path d="M4.5 8h15l-1.2 12a1.2 1.2 0 0 1-1.2 1H6.9a1.2 1.2 0 0 1-1.2-1z"/><path d="M9 13.5a3.2 3.2 0 0 0 6 0"/></svg>
           <span class="badge" id="cartCount" hidden>0</span>
         </button>
         <a class="btn-signin" id="signinBtn" href="signin.html" data-action="signin">Sign in</a>
@@ -132,16 +132,16 @@
             <fieldset class="filters__group">
               <legend>Price Range</legend>
               <div class="filters__price">
-                <label><span>Minimum</span><input type="number" id="priceMin" min="0" step="1000" placeholder="0" inputmode="numeric" /></label>
-                <label><span>Maximum</span><input type="number" id="priceMax" min="0" step="1000" placeholder="5,00,000" inputmode="numeric" /></label>
+                <input type="number" id="priceMin" min="0" step="1000" placeholder="MIN" inputmode="numeric" aria-label="Minimum price" />
+                <input type="number" id="priceMax" min="0" step="1000" placeholder="MAX" inputmode="numeric" aria-label="Maximum price" />
               </div>
             </fieldset>
 
             <fieldset class="filters__group">
               <legend>Customer Rating</legend>
-              <label class="radio"><input type="radio" name="rating" value="4" /><span>4 stars and above</span></label>
-              <label class="radio"><input type="radio" name="rating" value="3" /><span>3 stars and above</span></label>
-              <label class="radio"><input type="radio" name="rating" value="2" /><span>2 stars and above</span></label>
+              <label class="rating-opt"><input type="radio" name="rating" value="4" /><span>4 stars and above</span></label>
+              <label class="rating-opt"><input type="radio" name="rating" value="3" /><span>3 stars and above</span></label>
+              <label class="rating-opt"><input type="radio" name="rating" value="2" /><span>2 stars and above</span></label>
             </fieldset>
 
             <button type="submit" class="filters__apply">Apply Filter</button>
@@ -154,6 +154,23 @@
         </section>
       </div>
     </div>
+  <!-- The Drop newsletter (same as the homepage) -->
+  <section class="drop">
+    <div class="drop__inner container">
+      <div>
+        <p class="drop__kicker drop__kicker--purple eyebrow--line">THE DROP</p>
+        <h2 class="drop__title drop__title--serif"><span class="nowrap">One email a week.</span><br /><em>Only when it's worth it.</em></h2>
+      </div>
+      <form class="drop__form" data-newsletter novalidate>
+        <div class="drop__field">
+          <input type="email" placeholder="you@domain.com" aria-label="Email address" required />
+          <button type="submit" class="drop__send" aria-label="Subscribe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <hr />
+        <p class="drop__note" data-note>New launches, restocks, and the occasional honest &ldquo;skip this one&rdquo;. Unsubscribe any<br />time.</p>
+      </form>
+    </div>
+  </section>
   </main>
 
   <footer class="footer">
