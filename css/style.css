@@ -1100,3 +1100,39 @@ em { font-style: italic; }
 .cards--catalog { grid-template-columns: repeat(3, 1fr); }
 /* Hero cue: hollow arrow pointer, then a short vertical divider before "Scroll" */
 .hero__cue-line { flex: 0 0 1px; width: 1px; min-width: 1px; height: 18px; background: rgba(255,255,255,.7); margin: 0 4px; }
+
+/* Customers: purple "— CUSTOMERS" label, smaller names, black initial circle with a white letter */
+.customers__eyebrow { margin-bottom: 22px; font-family: var(--font); }
+.customers__names button { font-size: clamp(26px, 3vw, 40px); }
+.customers__names button.is-active .customers__initial { background: #000; border-color: #000; color: #fff; }
+
+/* ===== Hero performance: no per-frame blur, no reflections, GPU-friendly layers ===== */
+.panel { filter: none !important; -webkit-box-reflect: none; box-shadow: 0 18px 40px rgba(0,0,0,.45); will-change: auto; backface-visibility: hidden; }
+.panel.is-active { box-shadow: 0 18px 40px rgba(0,0,0,.45), 0 0 0 1px var(--timer-c); }
+/* Distance shading: a dark overlay whose opacity is set per panel (--shade) */
+.panel::before { content: ""; position: absolute; inset: 0; z-index: 2; background: #000; opacity: var(--shade, 0); pointer-events: none; border-radius: inherit; }
+.stage__ring { will-change: transform; }
+.stage__tilt { transition: transform .4s ease-out; }
+.site-header { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.stage__orbit { box-shadow: 0 0 28px color-mix(in srgb, var(--ring-c) 45%, transparent); }
+
+/* Department tiles with photos: full-bleed image, dark fade at the bottom, white text */
+.dept--photo { background: #111; color: #fff; }
+.dept__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.dept--photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.72) 0%, rgba(0,0,0,.25) 38%, transparent 62%); pointer-events: none; }
+.dept--photo .dept__name, .dept--photo .dept__meta, .dept--photo .dept__arrow { z-index: 1; }
+.dept--photo .dept__name { color: #fff; }
+.dept--photo .dept__meta { color: rgba(255,255,255,.78); }
+.dept--photo .dept__arrow { background: #fff; color: #000; }
+.dept--photo:hover .dept__photo { transform: scale(1.05); }
+/* Crops matching the slideshow framing */
+.dept__photo--left { object-position: left 40%; }
+.dept__photo--phone { object-position: 60% 50%; }
+.dept__photo--tablet { object-position: 62% 50%; }
+.dept__photo--rotate { object-position: 28% 55%; }
+
+/* Spotlight panels with photos: image fills the panel, text sits on the dark fade */
+.spot__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.spot:hover .spot__photo { transform: scale(1.05); }
+.spot__info { z-index: 1; }
+.spot__badge { z-index: 2; }
