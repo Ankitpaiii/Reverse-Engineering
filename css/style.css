@@ -1023,3 +1023,5 @@ em { font-style: italic; }
 .panel--crop-rotate img { position: absolute; left: 50%; top: 50%; width: var(--ph); height: var(--pw); max-width: none; object-fit: cover; transform: translate(-50%, -50%) rotate(90deg); }
 /* Phone photo: zoomed a little, phone centred, only the laptop's last keys visible at the right edge */
 .panel--crop-phone img { object-position: 64% 50%; transform-origin: 46% 50%; transform: scale(1.12); }
+/* iPad photo (landscape): crop centred on the tablet */
+.panel--crop-tablet img { object-position: 62% 50%; }

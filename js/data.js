@@ -27,8 +27,8 @@
     { cat: "smartphones", photo: "assets/smartphone.png", photoCrop: "phone", l1: "Pocket-sized", l2: "<em>Flagships</em>", desc: "Flagship cameras, Titanium frames, all-day Silicone", btn: "#8b5cf6", timer: "#8b5cf6", ring: "#a78bfa" },
     { cat: "laptops", photo: "assets/laptop.webp", l1: "Silicon that", l2: "<em>things</em> faster", desc: "Workstation power that still fits in a backpack", btn: "#7dd3fc", timer: "#7dd3fc", ring: "#7dd3fc" },
     { cat: "headphones", photo: "assets/headphones.png", photoCrop: "left", l1: "Silence", l2: "<em>engineer</em>", desc: "White when you want it. Detail when you need it.", btn: "#fb923c", timer: "#facc15", ring: "#fdba74" },
-    { cat: "smartwatches", l1: "Time,", l2: "<em>Reimagine</em>", desc: "Health sensors and notifications, on your wrist.", btn: "#86efac", timer: "#86efac", ring: "#86efac" },
-    { cat: "tablets", l1: "Canvas meets", l2: "<em>compute</em>", desc: "a sketchbook, a studio and a second screen.", btn: "#f9a8d4", timer: "#f9a8d4", ring: "#f9a8d4" },
+    { cat: "smartwatches", photo: "assets/smartwatch.png", l1: "Time,", l2: "<em>Reimagine</em>", desc: "Health sensors and notifications, on your wrist.", btn: "#86efac", timer: "#86efac", ring: "#86efac" },
+    { cat: "tablets", photo: "assets/tablet.webp", photoCrop: "tablet", l1: "Canvas meets", l2: "<em>compute</em>", desc: "a sketchbook, a studio and a second screen.", btn: "#f9a8d4", timer: "#f9a8d4", ring: "#f9a8d4" },
     { cat: "accessories", photo: "assets/charger.webp", photoCrop: "rotate", l1: "The <em>details</em> that", l2: "matter", desc: "Charges, cables, and everything in between.", btn: "#86efac", timer: "#22d3ee", ring: "#7dd3fc" },
   ];
 
