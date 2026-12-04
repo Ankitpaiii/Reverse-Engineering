@@ -44,8 +44,9 @@
 
   /* ===================== Shared state: wishlist + cart ===================== */
   const store = (() => {
-    const data = { wishlist: [], cart: {} };
+    const data = { wishlist: [], cart: {}, custom: {} };
     try { Object.assign(data, JSON.parse(localStorage.getItem(CONFIG.storageKey)) || {}); } catch (_) { /* storage unavailable */ }
+    Object.assign(byId, data.custom); // custom PCs from the builder behave like normal products
     const listeners = new Set();
     const save = () => {
       try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(data)); } catch (_) { /* ignore */ }
@@ -62,6 +63,7 @@
       },
       wishlist: () => data.wishlist.filter((id) => byId[id]),
       add(id, qty = 1) { data.cart[id] = (data.cart[id] || 0) + qty; save(); },
+      registerProduct(p) { byId[p.id] = p; data.custom[p.id] = p; },
       setQty(id, qty) { if (qty <= 0) delete data.cart[id]; else data.cart[id] = qty; save(); },
       qty: (id) => data.cart[id] || 0,
       cart: () => Object.entries(data.cart).filter(([id]) => byId[id]),
@@ -258,7 +260,7 @@
     const up = mode === "signup";
     $("#authCard").classList.toggle("is-signup", up);
     $("#authTitle").textContent = up ? "Create account" : "Welcome back";
-    $("#authSub").textContent = up ? "Join Nexora to save your wishlist and cart." : "Sign in to your Nexora account.";
+    $("#authSub").textContent = up ? "Join Nexora to save your wishlist and cart." : "Sign in to your Nexora account";
     $("#nameField").hidden = !up;
     $("#forgotBtn").hidden = up;
     $("#authSubmitLabel").textContent = up ? "Create account" : "Sign in";
@@ -466,14 +468,20 @@
   // Pages with data-theme="light" on the header (sign-in) keep it white from the start.
   let lastY = window.scrollY;
   const alwaysLight = header.dataset.theme === "light";
+  const pinned = "pinned" in header.dataset; // sign-in page: header never hides
   onScroll(() => {
     const y = window.scrollY;
     const h = header.offsetHeight;
     header.classList.toggle("is-light", alwaysLight || y > 8);
     const menuOpen = menu.classList.contains("is-open") || nav.classList.contains("is-mobile-open");
-    if (y <= h || menuOpen) header.classList.remove("is-hidden");
-    else if (y > lastY + 4) header.classList.add("is-hidden");
-    else if (y < lastY - 4) header.classList.remove("is-hidden");
+    // Sections marked data-keep-header (the pinned brand statement) keep the header on screen
+    const keep = $$("[data-keep-header]").some((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top <= h && r.bottom > window.innerHeight * 0.6;
+    });
+    if (y <= h || menuOpen || pinned || keep) header.classList.remove("is-hidden");
+    else if (y > lastY) header.classList.add("is-hidden");
+    else if (y < lastY) header.classList.remove("is-hidden");
     lastY = y;
   });
 
@@ -498,7 +506,7 @@
   $$("form[data-newsletter]").forEach((form) => {
     const note = $("[data-note]", form);
     const input = $('input[type="email"]', form);
-    const original = note.textContent;
+    const original = note.innerHTML;
     let resetTimer;
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -522,7 +530,7 @@
           note.classList.add("is-err");
         }
       }
-      resetTimer = setTimeout(() => { note.textContent = original; note.classList.remove("is-ok", "is-err"); }, 4000);
+      resetTimer = setTimeout(() => { note.innerHTML = original; note.classList.remove("is-ok", "is-err"); }, 4000);
     });
   });
   // Placeholder links that have no destination yet
@@ -533,6 +541,7 @@
   window.NEXORA.ui = {
     $, $$, pad, clamp, rupees, esc, byId, catById, ICONS, HEART, STAR,
     toast, store, syncCounts, cardHTML, onScroll,
+    registerProduct: (p) => store.registerProduct(p),
     openCatalog, openProduct, openCart, openWishlist,
     setCatalogHook: (fn) => { catalogHook = fn; },
   };
