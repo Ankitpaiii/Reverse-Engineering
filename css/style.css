@@ -891,3 +891,20 @@ em { font-style: italic; }
 @media (max-width: 860px) { .hero { --pw: 180px; --ph: 240px; --R: 230px; } }
 /* Part tags sit two per row, as in the reference */
 .pcard__tags { display: grid; grid-template-columns: repeat(2, max-content); gap: 6px 8px; }
+
+/* Builder: wider summary column (grows to the left), taller 3D stage, view controls */
+.builder__grid { grid-template-columns: minmax(230px, .9fr) 1.6fr minmax(380px, 1.5fr); }
+.rig-stage { height: 380px; }
+.rig { width: 220px; height: 250px; margin: -125px 0 0 -110px; transition: transform .25s ease; }
+.rig .layer--board { inset: 12px 18px 64px; }
+.rig .layer--cpu { left: 80px; top: 36px; width: 46px; height: 46px; }
+.rig .layer--cooler { left: 70px; top: 28px; width: 64px; height: 64px; }
+.rig .layer--ram { left: 146px; top: 26px; width: 30px; height: 80px; }
+.rig .layer--gpu { left: 26px; right: 26px; top: 124px; height: 36px; }
+.rig .layer--storage { left: 32px; bottom: 76px; width: 48px; height: 18px; }
+.rig .layer--psu { left: 12px; right: 12px; bottom: 8px; height: 46px; }
+.rig-tools { position: absolute; top: 12px; right: 12px; z-index: 2; display: flex; flex-direction: column; gap: 6px; }
+.rig-tools button { width: 34px; height: 34px; border-radius: 10px; background: #fff; border: 1px solid var(--line); font-size: 18px; font-weight: 600; display: grid; place-items: center; color: var(--ink); transition: border-color .2s, color .2s; }
+.rig-tools button:hover { border-color: var(--purple); color: var(--purple); }
+@media (max-width: 1180px) { .builder__grid { grid-template-columns: 1fr 1.6fr; } }
+@media (max-width: 760px) { .builder__grid { grid-template-columns: 1fr; } .rig-stage { height: 300px; } }
