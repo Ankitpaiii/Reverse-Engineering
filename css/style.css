@@ -1042,3 +1042,39 @@ em { font-style: italic; }
 .preview__photo--tablet { object-position: 62% 50%; }
 .preview__photo--rotate { inset: auto; left: 50%; top: 50%; width: var(--pv-h, 100%); height: var(--pv-w, 100%); transform: translate(-50%, -50%) rotate(90deg); }
 .preview__photo--rotate { inset: 0; width: 100%; height: 100%; transform: none; }
+
+/* Offers page: smaller heading, one-line subtitle, two coupon cards */
+.offers-hero__title { font-size: clamp(32px, 3.8vw, 52px); }
+.offers-hero__sub { max-width: none; white-space: nowrap; }
+.coupon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.coupon-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 26px 28px; border: 1px solid var(--line); border-radius: 22px; background: #fff; }
+.coupon-card__badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 8px; background: var(--purple); color: #fff; font-size: 12.5px; font-weight: 600; }
+.coupon-card__title { margin-top: 10px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.coupon-card__desc { font-size: 15px; color: #3a3a44; }
+.coupon-card__min { font-size: 13px; color: var(--ink-muted); }
+.coupon-card__foot { margin-top: 18px; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.coupon-card__code { padding: 10px 18px; border: 1px dashed #c4b5fd; border-radius: 999px; background: #faf7ff; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.coupon-card__copy { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; background: var(--purple); color: #fff; font-size: 14px; font-weight: 600; transition: background .2s; }
+.coupon-card__copy:hover { background: #7c3aed; }
+.coupon-card__copy.is-copied { background: #16a34a; }
+@media (max-width: 860px) {
+  .coupon-grid { grid-template-columns: 1fr; }
+  .offers-hero__sub { white-space: normal; }
+}
+
+/* Headphones: anchored left and zoomed so only the left earcup side shows (right side cut off) */
+.panel--crop-left img { transform-origin: 0% 58%; transform: scale(1.75); }
+/* Accessories: zoomed in on the round MagSafe pad only (pad sits at ~25% / 55% of the original photo) */
+.panel--crop-rotate img { transform-origin: 25% 55%; transform: translate(-50%, -50%) translate(25%, -5%) rotate(90deg) scale(2.3); }
+
+/* ===================== Wishlist page ===================== */
+.wish-page { background: #fff; color: var(--ink); }
+.wish-empty { min-height: calc(100vh - var(--header-h, 104px)); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-top: 60px; padding-bottom: 80px; }
+.wish-empty__heart { color: var(--purple); }
+.wish-empty__title { margin-top: 22px; font-size: clamp(26px, 2.8vw, 36px); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.wish-empty__sub { margin-top: 10px; font-size: 16px; color: #8a8a96; }
+.wish-empty__btn { margin-top: 28px; display: inline-flex; align-items: center; justify-content: center; min-width: 160px; padding: 14px 36px; border-radius: 999px; background: #000; color: #fff; font-size: 15px; font-weight: 600; transition: transform .2s, opacity .2s; }
+.wish-empty__btn:hover { transform: translateY(-2px); opacity: .9; }
+.wish-list { padding-top: 56px; padding-bottom: 110px; }
+.wish-list__title { font-size: clamp(32px, 3.6vw, 48px); font-weight: 800; letter-spacing: -0.03em; }
+.wish-list__count { margin: 8px 0 28px; font-size: 14px; color: var(--ink-muted); }

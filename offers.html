@@ -83,13 +83,35 @@
   <main class="offers-page">
     <!-- Page heading -->
     <section class="offers-hero container" aria-labelledby="offersTitle">
-      <p class="eyebrow eyebrow--line offers-hero__eyebrow">DEALS AND PROMOTIONS</p>
-      <h1 class="offers-hero__title" id="offersTitle">Deals and Promotions</h1>
+      <h1 class="offers-hero__title" id="offersTitle">Deals &amp; Promotions</h1>
       <p class="offers-hero__sub">Unlock promotional codes and store discounts on premium electronics.</p>
     </section>
 
-    <!-- More offer sections go here -->
-    <div class="offers-body container" id="offersBody"></div>
+    <!-- Coupons -->
+    <section class="offers-body container" aria-label="Coupons">
+      <div class="coupon-grid">
+        <article class="coupon-card">
+          <span class="coupon-card__badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Special offer</span>
+          <h2 class="coupon-card__title">NEXORA Launch Special</h2>
+          <p class="coupon-card__desc">Get 10% off on your first order</p>
+          <p class="coupon-card__min">Minimum order ₹5,000</p>
+          <div class="coupon-card__foot">
+            <span class="coupon-card__code">NEXORA10</span>
+            <button type="button" class="coupon-card__copy" data-copy="NEXORA10"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copy code</span></button>
+          </div>
+        </article>
+        <article class="coupon-card">
+          <span class="coupon-card__badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Special offer</span>
+          <h2 class="coupon-card__title">Flat ₹2,000 Off</h2>
+          <p class="coupon-card__desc">Get flat ₹2,000 off on orders above ₹50,000</p>
+          <p class="coupon-card__min">Minimum order ₹50,000</p>
+          <div class="coupon-card__foot">
+            <span class="coupon-card__code">FLAT2000</span>
+            <button type="button" class="coupon-card__copy" data-copy="FLAT2000"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copy code</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
 
   <!-- The Drop newsletter (same as the homepage) -->
   <section class="drop">
@@ -177,5 +199,6 @@
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/offers.js"></script>
   </body>
 </html>

@@ -380,12 +380,13 @@
       e.preventDefault();
       const a = d.action;
       if (a === "cart") openCart();
-      else if (a === "wishlist") openWishlist();
+      else if (a === "wishlist") location.href = "wishlist.html";
       else if (a === "signin" || a === "profile") auth.user() ? openAccount() : openAuth("signin");
       else if (a === "signup") auth.user() ? openAccount() : openAuth("signup");
     }
   });
-  $("#wishlistBtn").addEventListener("click", openWishlist);
+  // The header heart opens the Wishlist page
+  $("#wishlistBtn").addEventListener("click", () => { location.href = "wishlist.html"; });
   $("#cartBtn").addEventListener("click", openCart);
 
   /* ===================== Header ===================== */
@@ -564,5 +565,6 @@
     registerProduct: (p) => store.registerProduct(p),
     openCatalog, openProduct, openCart, openWishlist,
     setCatalogHook: (fn) => { catalogHook = fn; },
+    user: () => auth.user(),
   };
 })();
