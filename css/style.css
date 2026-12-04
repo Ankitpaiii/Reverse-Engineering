@@ -1002,3 +1002,24 @@ em { font-style: italic; }
 .search { height: 42px; max-width: 480px; }
 .btn-signin { padding: 10px 22px; font-size: 15px; }
 @media (max-width: 860px) { .nav { padding-top: 12px; padding-bottom: 12px; } }
+
+/* Hero ring centred further right so panels don't swing too far left */
+.stage__tilt { left: 66%; }
+.stage { perspective-origin: 66% 50%; }
+@media (max-width: 860px) { .stage__tilt { left: 50%; } .stage { perspective-origin: 50% 50%; } }
+
+/* Hero panel with a photo: fills the frame (slightly zoomed) with a slow diagonal light sweep */
+.panel--photo { padding: 0; }
+.panel--photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); pointer-events: none; user-select: none; }
+.panel--photo.is-active img { animation: none; }
+.panel__sheen { position: absolute; inset: -60%; pointer-events: none;
+  background: linear-gradient(45deg, transparent 42%, rgba(255,255,255,.16) 49%, rgba(255,255,255,.05) 53%, transparent 58%);
+  animation: sheen-diag 6s ease-in-out infinite; }
+@keyframes sheen-diag { 0% { transform: translate(-35%, 35%); } 60%, 100% { transform: translate(35%, -35%); } }
+@media (prefers-reduced-motion: reduce) { .panel__sheen { animation: none; opacity: 0; } }
+/* Photo anchored left and zoomed: the left side shows fully, about a quarter is cropped off the right */
+.panel--crop-left img { object-position: left center; transform-origin: left center; transform: scale(1.33); }
+/* Landscape photo turned 90° to the right so it stands upright and fills the portrait panel exactly */
+.panel--crop-rotate img { position: absolute; left: 50%; top: 50%; width: var(--ph); height: var(--pw); max-width: none; object-fit: cover; transform: translate(-50%, -50%) rotate(90deg); }
+/* Phone photo: zoomed a little, phone centred, only the laptop's last keys visible at the right edge */
+.panel--crop-phone img { object-position: 64% 50%; transform-origin: 46% 50%; transform: scale(1.12); }

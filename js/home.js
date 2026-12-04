@@ -20,7 +20,14 @@
     const el = document.createElement("div");
     el.className = "panel";
     el.style.setProperty("--a", i * STEP + "deg");
-    el.innerHTML = art(catById[s.cat].img);
+    // Slides with a photo fill the whole panel; the rest use the drawn illustrations
+    if (s.photo) {
+      el.classList.add("panel--photo");
+      if (s.photoCrop) el.classList.add(`panel--crop-${s.photoCrop}`);
+      el.innerHTML = `<img src="${s.photo}" alt="" draggable="false" /><span class="panel__sheen" aria-hidden="true"></span>`;
+    } else {
+      el.innerHTML = art(catById[s.cat].img);
+    }
     ring.appendChild(el);
     return el;
   });
@@ -87,12 +94,14 @@
     panels.forEach((el, i) => {
       const ang = ((i * STEP + cur) % 360 + 540) % 360 - 180; // -180..180, 0 = front
       const d = Math.abs(ang) / 180;
-      const key = Math.round(d * 200);
+      const key = Math.round(ang * 2);
       if (key === last[i]) return;
       last[i] = key;
-      el.style.filter = `blur(${(d * 1.2).toFixed(2)}px) brightness(${(1 - d * 0.4).toFixed(2)})`;
+      // Panels swinging to the left side get darker (but stay visible); the right side stays brighter
+      const leftShade = Math.max(0, -Math.sin((ang * Math.PI) / 180)) * 0.3;
+      el.style.filter = `blur(${(d * 1.2).toFixed(2)}px) brightness(${Math.max(0.35, 1 - d * 0.4 - leftShade).toFixed(2)})`;
       el.style.opacity = "1";
-      el.style.zIndex = String(100 - key);
+      el.style.zIndex = String(200 - Math.round(d * 200)); // front panel on top
     });
     requestAnimationFrame(frame);
   }

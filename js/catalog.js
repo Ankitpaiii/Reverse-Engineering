@@ -45,7 +45,9 @@
       .sort(SORTS[sortKey]);
     grid.innerHTML = list.map((p) => cardHTML(p, { brand: true })).join("");
     empty.hidden = list.length > 0;
-    count.textContent = `Showing ${list.length} of ${TOTAL} premium electronics.`;
+    // "of" counts the selected category's products (the whole catalog for All Categories)
+    const inCategory = applied.cat === "all" ? TOTAL : products.filter((p) => p.cat === applied.cat).length;
+    count.textContent = `Showing ${list.length} of ${inCategory} premium electronics.`;
     syncCounts();
   }
 
