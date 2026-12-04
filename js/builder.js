@@ -183,12 +183,18 @@
   /* ---------- 3D build: auto-rotates; hold and drag to turn/tilt it ---------- */
   const stage = $(".rig-stage");
   const spin = $(".rig__spin");
-  let rz = 0, rx = 58, dragging = false, lastX = 0, lastY = 0, idleUntil = 0;
+  let rz = 0, rx = 58, zoom = 1, dragging = false, lastX = 0, lastY = 0, idleUntil = 0;
   function tickRig(now) {
     if (!dragging && now > idleUntil) rz += 0.25;
-    rig.style.transform = `rotateX(${rx}deg)`;
+    rig.style.transform = `scale(${zoom}) rotateX(${rx}deg)`;
     spin.style.transform = `rotateZ(${rz}deg)`;
     requestAnimationFrame(tickRig);
+  // Zoom in / out and reset to the default front view
+  const setZoom = (z) => { zoom = Math.min(2.2, Math.max(0.6, z)); };
+  $("#zoomIn").addEventListener("click", () => setZoom(zoom + 0.2));
+  $("#zoomOut").addEventListener("click", () => setZoom(zoom - 0.2));
+  $("#viewReset").addEventListener("click", () => { zoom = 1; rx = 58; rz = 0; idleUntil = performance.now() + 2500; });
+  $(".rig-tools").addEventListener("pointerdown", (e) => e.stopPropagation());
   }
   stage.addEventListener("pointerdown", (e) => {
     dragging = true; lastX = e.clientX; lastY = e.clientY;
