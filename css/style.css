@@ -1025,3 +1025,20 @@ em { font-style: italic; }
 .panel--crop-phone img { object-position: 64% 50%; transform-origin: 46% 50%; transform: scale(1.12); }
 /* iPad photo (landscape): crop centred on the tablet */
 .panel--crop-tablet img { object-position: 62% 50%; }
+
+/* ===================== Offers page ===================== */
+.offers-page { background: #fff; color: var(--ink); }
+.offers-hero { padding-top: 88px; padding-bottom: 48px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.offers-hero__eyebrow { justify-content: center; }
+.offers-hero__title { margin-top: 14px; font-size: clamp(40px, 5.6vw, 76px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.02; }
+.offers-hero__sub { margin-top: 16px; max-width: 560px; font-size: 17px; color: var(--ink-muted); }
+.offers-body { padding-bottom: 110px; }
+
+/* Shop menu preview: category photo fills the preview area */
+.preview__img:has(.preview__photo) { position: relative; padding: 0; overflow: hidden; }
+.preview__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: pop .35s ease; }
+.preview__photo--left { object-position: left center; }
+.preview__photo--phone { object-position: 60% 50%; }
+.preview__photo--tablet { object-position: 62% 50%; }
+.preview__photo--rotate { inset: auto; left: 50%; top: 50%; width: var(--pv-h, 100%); height: var(--pv-w, 100%); transform: translate(-50%, -50%) rotate(90deg); }
+.preview__photo--rotate { inset: 0; width: 100%; height: 100%; transform: none; }

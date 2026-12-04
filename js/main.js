@@ -2,7 +2,9 @@
    helpers, wishlist/cart state, drawer, sign-in modal, header (announcement, Shop menu,
    search, scroll states), page progress and footer. Page scripts use window.NEXORA.ui. */
 (() => {
-  const { CONFIG, CATEGORIES, PRODUCTS, COLLECTIONS, art } = window.NEXORA;
+  const { CONFIG, CATEGORIES, PRODUCTS, COLLECTIONS, SLIDES, art } = window.NEXORA;
+  // Category photos (the same ones used in the homepage slideshow)
+  const CATEGORY_PHOTO = Object.fromEntries(SLIDES.filter((s) => s.photo).map((s) => [s.cat, s]));
 
   /* ===================== Helpers ===================== */
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -418,7 +420,10 @@
     if (i === previewIndex) return;
     previewIndex = i;
     const c = CATEGORIES[i];
-    $("#previewImg").innerHTML = art(c.img);
+    const photo = CATEGORY_PHOTO[c.id];
+    $("#previewImg").innerHTML = photo
+      ? `<img class="preview__photo preview__photo--${photo.photoCrop || "cover"}" src="${photo.photo}" alt="${esc(c.name)}" />`
+      : art(c.img);
     $("#previewNum").textContent = `${pad(i + 1)}/${pad(CATEGORIES.length)}`;
     $("#previewLabel").textContent = c.single;
     $("#previewLink span").textContent = c.link;
