@@ -371,7 +371,9 @@
       store.setQty(d.qty, store.qty(d.qty) + Number(d.d));
     } else if (d.product) {
       e.preventDefault();
-      openProduct(d.product, d.price && Number(d.price));
+      // Products open their own full page (custom PCs have no page, so they keep the drawer)
+      if (byId[d.product]?.cat === "custom") openProduct(d.product);
+      else location.href = `product.html?id=${encodeURIComponent(d.product)}${d.price ? `&price=${d.price}` : ""}`;
     } else if (d.filter) {
       openCatalog(JSON.parse(d.filter));
     } else if (d.cat) {

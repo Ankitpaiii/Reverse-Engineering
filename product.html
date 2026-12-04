@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product — NEXORA</title>
+  <meta name="description" content="NEXORA — sealed, genuine flagship devices with full manufacturer warranty." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Caveat:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Page-wide reading progress -->
+  <div class="page-progress" aria-hidden="true"><span id="pageProgress"></span></div>
+
+  <!-- ============ 1. Header ============ -->
+  <header class="site-header is-light" id="top" data-theme="light">
+    <div class="announcement" id="announcement">
+      <span class="announcement__dot" aria-hidden="true"></span>
+      <p>Welcome to NEXORA - UI Reverse Engineering Challenge. Good luck!</p>
+      <button class="announcement__close" id="announcementClose" aria-label="Close announcement">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" class="brand" aria-label="nexora home">
+        <span class="brand__icon">N</span>
+        <span class="brand__word">nexora</span>
+      </a>
+
+      <ul class="nav__links">
+        <li class="nav__item nav__item--shop">
+          <button class="nav__link nav__shop-btn" id="shopBtn" aria-expanded="false" aria-controls="shopMenu">
+            Shop
+            <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+
+          <div class="mega" id="shopMenu">
+            <div class="mega__list">
+              <h4 class="mega__heading">Categories</h4>
+              <ul id="catList"></ul>
+            </div>
+            <div class="mega__preview">
+              <div class="preview__img" id="previewImg"></div>
+              <div class="preview__meta">
+                <span class="preview__num" id="previewNum">01/06</span>
+                <span class="preview__label" id="previewLabel">Smartphone</span>
+                <button class="preview__link" id="previewLink"><span>Browse category</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="nav__item"><a href="catalog.html" class="nav__link">New In</a></li>
+        <li class="nav__item"><a href="builder.html" class="nav__link">PC Builder</a></li>
+        <li class="nav__item"><a href="offers.html" class="nav__link">Offers</a></li>
+      </ul>
+
+      <form class="search" id="searchForm" role="search">
+        <svg class="search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="searchInput" placeholder="Search devices, brands..." aria-label="Search devices and brands" autocomplete="off" />
+        <kbd class="search__key">/</kbd>
+      </form>
+
+      <div class="nav__actions">
+        <button class="icon-btn" id="wishlistBtn" aria-label="Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span class="badge" id="wishlistCount" hidden>0</span>
+        </button>
+        <button class="icon-btn" id="cartBtn" aria-label="Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/><path d="M4.5 8h15l-1.2 12a1.2 1.2 0 0 1-1.2 1H6.9a1.2 1.2 0 0 1-1.2-1z"/><path d="M9 13.5a3.2 3.2 0 0 0 6 0"/></svg>
+          <span class="badge" id="cartCount" hidden>0</span>
+        </button>
+        <a class="btn-signin" id="signinBtn" href="signin.html" data-action="signin">Sign in</a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="pd-page">
+    <div class="container">
+      <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+
+      <!-- Gallery + buy box -->
+      <section class="pd" aria-labelledby="pdName">
+        <div class="pd__gallery" id="pdGallery"></div>
+        <div class="pd__info">
+          <p class="pd__brand" id="pdBrand"></p>
+          <h1 class="pd__name" id="pdName"></h1>
+          <p class="pd__rating" id="pdRating"></p>
+          <div class="pd__prices">
+            <span class="pd__price" id="pdPrice"></span>
+            <span class="pd__mrp" id="pdMrp"></span>
+            <span class="pd__off" id="pdOff"></span>
+          </div>
+          <p class="pd__tax">Inclusive of all taxes</p>
+          <p class="pd__stock" id="pdStock"></p>
+          <ul class="pd__highlights" id="pdHighlights"></ul>
+          <div class="pd__actions">
+            <button type="button" class="pd__add" id="pdAdd">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/><path d="M4.5 8h15l-1.2 12a1.2 1.2 0 0 1-1.2 1H6.9a1.2 1.2 0 0 1-1.2-1z"/></svg>
+              Add to cart
+            </button>
+            <button type="button" class="pd__buy" id="pdBuy">Buy now</button>
+            <button type="button" class="heart pd__wish" id="pdWish" aria-label="Save to wishlist"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" stroke-linejoin="round"/></svg></button>
+          </div>
+          <ul class="pd__perks">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Express shipping</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg>1 year warranty</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Easy returns</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Specifications / reviews -->
+      <section class="pd-tabs" aria-label="Product details">
+        <div class="pd-tabs__bar" role="tablist">
+          <button role="tab" id="tabSpecs" aria-controls="panelSpecs" aria-selected="true">Technical specifications</button>
+          <button role="tab" id="tabReviews" aria-controls="panelReviews" aria-selected="false">Customer reviews</button>
+        </div>
+        <div class="pd-tabs__panel" id="panelSpecs" role="tabpanel" aria-labelledby="tabSpecs">
+          <h2>Detailed specifications</h2>
+          <table class="spec-table"><tbody id="specTable"></tbody></table>
+        </div>
+        <div class="pd-tabs__panel" id="panelReviews" role="tabpanel" aria-labelledby="tabReviews" hidden>
+          <h2>Customer reviews</h2>
+          <p class="review-summary" id="reviewSummary"></p>
+          <ul class="reviews" id="reviewList"></ul>
+        </div>
+      </section>
+
+      <!-- Complete the set -->
+      <section class="pd-related" aria-labelledby="relatedTitle">
+        <p class="eyebrow eyebrow--line">COMPLETE THE SET</p>
+        <h2 class="pd-related__title" id="relatedTitle">You may also <em>like</em></h2>
+        <div class="cards pd-related__grid" id="relatedGrid"></div>
+      </section>
+    </div>
+
+  <!-- The Drop newsletter (same as the homepage) -->
+  <section class="drop">
+    <div class="drop__inner container">
+      <div>
+        <p class="drop__kicker drop__kicker--purple eyebrow--line">THE DROP</p>
+        <h2 class="drop__title drop__title--serif"><span class="nowrap">One email a week.</span><br /><em>Only when it's worth it.</em></h2>
+      </div>
+      <form class="drop__form" data-newsletter novalidate>
+        <div class="drop__field">
+          <input type="email" placeholder="you@domain.com" aria-label="Email address" required />
+          <button type="submit" class="drop__send" aria-label="Subscribe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <hr />
+        <p class="drop__note" data-note>New launches, restocks, and the occasional honest &ldquo;skip this one&rdquo;. Unsubscribe any<br />time.</p>
+      </form>
+    </div>
+  </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <hr class="footer__rule" />
+      <div class="footer__cols">
+        <div>
+          <ul class="footer__contact">
+            <li><svg class="footer__ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Nexora HQ, Koramangala, Bangalore 560034</span></li>
+            <li><svg class="footer__ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+911800">+91 1800-NEXORA</a></li>
+            <li><svg class="footer__ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:support@nexora.com">support@nexora.com</a></li>
+          </ul>
+          <div class="socials">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></a>
+            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X"><svg viewBox="0 0 24 24"><path d="M22 5.9c-.7.3-1.5.6-2.4.7.9-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1a4.1 4.1 0 0 0-7 3.7A11.6 11.6 0 0 1 3.4 4.7a4.1 4.1 0 0 0 1.3 5.5c-.7 0-1.3-.2-1.9-.5 0 2 1.4 3.7 3.3 4.1-.6.2-1.2.2-1.9.1.5 1.6 2 2.8 3.8 2.9A8.2 8.2 0 0 1 2 18.4 11.6 11.6 0 0 0 8.3 20c7.5 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2z"/></svg></a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul id="footerShop"></ul>
+        </div>
+        <div>
+          <h4>Account</h4>
+          <ul>
+            <li><a href="signin.html" data-action="profile">Profile</a></li>
+            <li><a href="#" data-action="cart">Orders</a></li>
+            <li><a href="#" data-action="wishlist">Wishlist</a></li>
+            <li><a href="#" data-action="cart">Cart</a></li>
+            <li><a href="signin.html">Sign in</a></li>
+            <li><a href="signin.html?mode=signup">Create account</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html#statement">About</a></li>
+            <li><a href="mailto:support@nexora.com">Contact</a></li>
+            <li><a href="index.html#features">FAQ</a></li>
+            <li><a href="offers.html">Offers</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__wordmark" aria-hidden="true"><span>nexora</span></div>
+      <hr class="footer__rule" />
+      <div class="footer__bottom">
+        <p>© 2026 Nexora Technologies Private Limited.</p>
+        <button class="to-top" id="toTop">Back to Top <span class="to-top__circle" aria-hidden="true">↑</span></button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Drawer: catalogue / product detail / wishlist / cart -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__backdrop" data-close></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <header class="drawer__head">
+        <h3 id="drawerTitle">Catalog</h3>
+        <button class="drawer__close" data-close aria-label="Close">✕</button>
+      </header>
+      <div class="drawer__body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/product.js"></script>
+  </body>
+</html>
