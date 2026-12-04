@@ -1211,3 +1211,8 @@ em { font-style: italic; }
   .pd__actions { flex-wrap: wrap; }
   .pd-related__grid { grid-template-columns: 1fr; }
 }
+
+/* Restore the moving floor reflection under every hero panel (it rotates with the ring) */
+.panel { -webkit-box-reflect: below 14px linear-gradient(transparent 68%, rgba(255,255,255,.22)); }
+/* Back-facing panels must stay visible so the images behind the front panel show while the ring turns */
+.panel { backface-visibility: visible; -webkit-backface-visibility: visible; }
