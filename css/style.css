@@ -1078,3 +1078,5 @@ em { font-style: italic; }
 .wish-list { padding-top: 56px; padding-bottom: 110px; }
 .wish-list__title { font-size: clamp(32px, 3.6vw, 48px); font-weight: 800; letter-spacing: -0.03em; }
 .wish-list__count { margin: 8px 0 28px; font-size: 14px; color: var(--ink-muted); }
+/* The heading row on the builder page doesn't need the bottom spacing meant for the section above the newsletter */
+.builder:has(.drop) > .builder__head { padding-bottom: 0; }
