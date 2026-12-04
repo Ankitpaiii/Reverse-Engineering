@@ -1216,3 +1216,6 @@ em { font-style: italic; }
 .panel { -webkit-box-reflect: below 14px linear-gradient(transparent 68%, rgba(255,255,255,.22)); }
 /* Back-facing panels must stay visible so the images behind the front panel show while the ring turns */
 .panel { backface-visibility: visible; -webkit-backface-visibility: visible; }
+/* Slight top-down tilt so panels travelling round the back stay visible above the front panel */
+.stage__tilt { transform: rotateX(calc(-9deg + var(--tx, 0deg))) rotateY(var(--ty, 0deg)); }
+.stage { perspective-origin: 66% 20%; }
